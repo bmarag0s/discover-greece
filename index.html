@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-en-text="Discover Greece" data-gr-text="Ανακαλύψτε την Ελλάδα">Discover Greece</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        /* Dark Card Style */
+        .card {
+            background-color: #1f2937;
+            border: 1px solid #4b5563;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.4), 0 6px 10px -3px rgba(0, 0, 0, 0.2);
+        }
+        
+        .nav-bar {
+            background-color: rgba(31, 41, 55, 0.5); /* Semi-transparent background */
+            backdrop-filter: blur(10px); /* Frosted glass effect */
+            border-bottom: 1px solid rgba(75, 85, 99, 0.5);
+        }
+        
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2rem;
+            color: #e5e7eb;
+            transition: transform 0.5s ease-in-out;
+        }
+        .section-title:hover {
+            transform: translateY(-5px);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: #3b82f6;
+            border-radius: 9999px;
+            animation: slideIn 1s ease-out;
+        }
+
+        .image-container img {
+            transition: transform 0.6s ease-in-out;
+        }
+        
+        .nav-link, .lang-button {
+            background-color: transparent;
+            position: relative;
+            overflow: hidden;
+            transition: color 0.4s ease-in-out, transform 0.4s ease-in-out;
+        }
+        
+        /* Glow animation for buttons on hover */
+        @keyframes glowing {
+            0% { box-shadow: 0 0 5px #3b82f6, 0 0 10px #3b82f6, 0 0 15px #3b82f6; }
+            50% { box-shadow: 0 0 20px #3b82f6, 0 0 30px #3b82f6, 0 0 40px #3b82f6; }
+            100% { box-shadow: 0 0 5px #3b82f6, 0 0 10px #3b82f6, 0 0 15px #3b82f6; }
+        }
+
+        .nav-link:hover, .lang-button:hover {
+            color: #60a5fa;
+            transform: translateY(-3px) scale(1.05);
+            animation: glowing 1.5s infinite;
+        }
+
+        .lang-button.active {
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideIn {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 nav-bar p-4 shadow-xl">
+        <div class="container mx-auto flex flex-wrap justify-center items-center space-x-2 md:space-x-4">
+            <a href="#" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Home" data-gr-text="Αρχική">Home</a>
+            <a href="#history" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="History" data-gr-text="Ιστορία">History</a>
+            <a href="#ancient-greece" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Ancient Greece" data-gr-text="Αρχαία Ελλάδα">Ancient Greece</a>
+            <a href="#cuisine" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Cuisine" data-gr-text="Κουζίνα">Cuisine</a>
+            <a href="#islands" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Islands" data-gr-text="Νησιά">Islands</a>
+            <a href="#culture" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Culture" data-gr-text="Πολιτισμός">Culture</a>
+            <a href="#mythology" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Mythology" data-gr-text="Μυθολογία">Mythology</a>
+            <a href="#modern-greece" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Modern Greece" data-gr-text="Σύγχρονη Ελλάδα">Modern Greece</a>
+            <a href="#activities" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Activities" data-gr-text="Δραστηριότητες">Activities</a>
+            <a href="#landmarks" class="nav-link px-4 py-2 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 hover:bg-gray-700" data-en-text="Landmarks" data-gr-text="Αξιοθέατα">Landmarks</a>
+
+            <!-- Language Buttons -->
+            <div class="flex items-center space-x-2 ml-4">
+                <button id="en-btn" class="lang-button px-3 py-1 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100 active">EN</button>
+                <button id="gr-btn" class="lang-button px-3 py-1 rounded-full text-sm font-semibold text-gray-200 hover:text-gray-100">GR</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-12 md:py-24">
+
+        <!-- History Section -->
+        <section id="history" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="A Rich History" data-gr-text="Μια Πλούσια Ιστορία">
+                A Rich History
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 flex flex-col md:flex-row items-center space-y-6 md:space-y-0 md:space-x-10">
+                <div class="md:w-1/2">
+                    <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Greece is often referred to as the birthplace of democracy, Western philosophy, and the Olympic Games. The Classical Period, from the 5th to the 4th centuries BCE, saw the rise of influential city-states like Athens and Sparta. It was an era of monumental advancements in art, science, and governance that laid the groundwork for much of the modern world." data-gr-text="Η Ελλάδα συχνά αναφέρεται ως η γενέτειρα της δημοκρατίας, της δυτικής φιλοσοφίας και των Ολυμπιακών Αγώνων. Η Κλασική Περίοδος, από τον 5ο έως τον 4ο αιώνα π.Χ., είδε την άνοδο ισχυρών πόλεων-κρατών όπως η Αθήνα και η Σπάρτη. Ήταν μια εποχή μνημειωδών εξελίξεων στην τέχνη, την επιστήμη και τη διακυβέρνηση που έθεσαν τα θεμέλια για μεγάλο μέρος του σύγχρονου κόσμου.">
+                        Greece is often referred to as the birthplace of democracy, Western philosophy, and the Olympic Games. The Classical Period, from the 5th to the 4th centuries BCE, saw the rise of influential city-states like Athens and Sparta. It was an era of monumental advancements in art, science, and governance that laid the groundwork for much of the modern world.
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed text-gray-300" data-en-text="Following the conquests of Alexander the Great, Greek culture, known as Hellenism, spread across the known world, from the Mediterranean to India. This blend of cultures continued to evolve under Roman, Byzantine, and Ottoman rule, creating the rich tapestry of traditions seen today." data-gr-text="Μετά τις κατακτήσεις του Μεγάλου Αλεξάνδρου, ο ελληνικός πολιτισμός, γνωστός ως Ελληνισμός, εξαπλώθηκε σε όλο τον τότε γνωστό κόσμο, από τη Μεσόγειο έως την Ινδία. Αυτή η ανάμειξη πολιτισμών συνέχισε να εξελίσσεται υπό τη ρωμαϊκή, βυζαντινή και οθωμανική κυριαρχία, δημιουργώντας τον πλούσιο καμβά παραδόσεων που βλέπουμε σήμερα.">
+                        Following the conquests of Alexander the Great, Greek culture, known as Hellenism, spread across the known world, from the Mediterranean to India. This blend of cultures continued to evolve under Roman, Byzantine, and Ottoman rule, creating the rich tapestry of traditions seen today.
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex justify-center image-container">
+                    <img src="https://placehold.co/500x300/3b82f6/ffffff?text=Ancient+Greek+Ruins" alt="Ancient Greek Ruins" class="w-full md:w-auto rounded-xl shadow-lg">
+                </div>
+            </div>
+        </section>
+        
+        <!-- Ancient Greece Section -->
+        <section id="ancient-greece" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="Ancient Greece: A Legacy" data-gr-text="Αρχαία Ελλάδα: Μια Κληρονομιά">
+                Ancient Greece: A Legacy
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="The golden age of Ancient Greece gave us foundational concepts in philosophy, mathematics, and drama. Philosophers like Plato, Aristotle, and Socrates questioned the nature of reality and government, laying the intellectual groundwork for Western thought. In mathematics, Pythagoras and Euclid made groundbreaking contributions. The city-state of Athens also developed a form of direct democracy, a revolutionary political system at the time." data-gr-text="Η χρυσή εποχή της Αρχαίας Ελλάδας μας έδωσε θεμελιώδεις έννοιες στη φιλοσοφία, τα μαθηματικά και το δράμα. Φιλόσοφοι όπως ο Πλάτωνας, ο Αριστοτέλης και ο Σωκράτης αμφισβήτησαν τη φύση της πραγματικότητας και της διακυβέρνησης, θέτοντας τα πνευματικά θεμέλια για τη δυτική σκέψη. Στα μαθηματικά, ο Πυθαγόρας και ο Ευκλείδης έκαναν πρωτοποριακές συνεισφορές. Η πόλη-κράτος της Αθήνας ανέπτυξε επίσης μια μορφή άμεσης δημοκρατίας, ένα επαναστατικό πολιτικό σύστημα για την εποχή.">
+                    The golden age of Ancient Greece gave us foundational concepts in philosophy, mathematics, and drama. Philosophers like Plato, Aristotle, and Socrates questioned the nature of reality and government, laying the intellectual groundwork for Western thought. In mathematics, Pythagoras and Euclid made groundbreaking contributions. The city-state of Athens also developed a form of direct democracy, a revolutionary political system at the time.
+                </p>
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Greek mythology, with its pantheon of gods and goddesses on Mount Olympus, is still a cornerstone of literature and art. Stories of heroes like Heracles and Odysseus, and epic poems by Homer like the *Iliad* and the *Odyssey*, continue to captivate audiences. Ancient Greek theatre, with its tragedies and comedies, invented genres that are still performed today." data-gr-text="Η ελληνική μυθολογία, με το πάνθεον θεών και θεαινών στον Όλυμπο, αποτελεί ακόμα έναν ακρογωνιαίο λίθο της λογοτεχνίας και της τέχνης. Ιστορίες ηρώων όπως ο Ηρακλής και ο Οδυσσέας, και επικά ποιήματα του Ομήρου όπως η *Ιλιάδα* και η *Οδύσσεια*, συνεχίζουν να συναρπάζουν το κοινό. Το αρχαίο ελληνικό θέατρο, με τις τραγωδίες και τις κωμωδίες του, εφηύρε είδη που εξακολουθούν να παίζονται σήμερα.">
+                    Greek mythology, with its pantheon of gods and goddesses on Mount Olympus, is still a cornerstone of literature and art. Stories of heroes like Heracles and Odysseus, and epic poems by Homer like the *Iliad* and the *Odyssey*, continue to captivate audiences. Ancient Greek theatre, with its tragedies and comedies, invented genres that are still performed today.
+                </p>
+            </div>
+        </section>
+
+        <!-- Cuisine Section -->
+        <section id="cuisine" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="A Taste of Greece" data-gr-text="Μια Γεύση από Ελλάδα">
+                A Taste of Greece
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12 flex flex-col-reverse md:flex-row items-center space-y-6 md:space-y-0 md:space-x-10">
+                <div class="md:w-1/2">
+                    <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Greek cuisine is based on simple, fresh ingredients and is a pillar of the Mediterranean diet. Olive oil, vegetables, herbs, grains, bread, wine, fish, and various meats are at the heart of every meal. Meals are often a communal affair, with a strong emphasis on sharing and hospitality, a concept known as *filoxenia*." data-gr-text="Η ελληνική κουζίνα βασίζεται σε απλά, φρέσκα υλικά και αποτελεί πυλώνα της μεσογειακής διατροφής. Το ελαιόλαδο, τα λαχανικά, τα βότανα, τα δημητριακά, το ψωμί, το κρασί, τα ψάρια και διάφορα κρέατα βρίσκονται στην καρδιά κάθε γεύματος. Τα γεύματα είναι συχνά μια κοινή υπόθεση, με έντονη έμφαση στην κοινή χρήση και τη φιλοξενία, μια έννοια γνωστή ως *φιλοξενία*.">
+                        Greek cuisine is based on simple, fresh ingredients and is a pillar of the Mediterranean diet. Olive oil, vegetables, herbs, grains, bread, wine, fish, and various meats are at the heart of every meal. Meals are often a communal affair, with a strong emphasis on sharing and hospitality, a concept known as *filoxenia*.
+                    </p>
+                    <p class="text-base md:text-lg leading-relaxed text-gray-300" data-en-text="Popular dishes include *moussaka* (a layered eggplant and minced meat dish), *pastitsio* (a baked pasta dish), and *souvlaki* (grilled meat skewers). Don't forget the rich desserts like *baklava* (layers of phyllo pastry with nuts and syrup) and *galaktoboureko* (semolina custard in phyllo)." data-gr-text="Δημοφιλή πιάτα περιλαμβάνουν τον *μουσακά* (ένα πιάτο με μελιτζάνες και κιμά σε στρώσεις), το *παστίτσιο* (ένα πιάτο με ψητά ζυμαρικά) και το *σουβλάκι* (ψητά σουβλάκια με κρέας). Μην ξεχνάτε τα πλούσια γλυκά όπως ο *μπακλαβάς* (φύλλα ζύμης με ξηρούς καρπούς και σιρόπι) και το *γαλακτομπούρεκο* (κρέμα σιμιγδαλιού σε φύλλο).">
+                        Popular dishes include *moussaka* (a layered eggplant and minced meat dish), *pastitsio* (a baked pasta dish), and *souvlaki* (grilled meat skewers). Don't forget the rich desserts like *baklava* (layers of phyllo pastry with nuts and syrup) and *galaktoboureko* (semolina custard in phyllo).
+                    </p>
+                </div>
+                <div class="md:w-1/2 flex justify-center image-container">
+                    <img src="https://placehold.co/500x300/81c784/ffffff?text=Traditional+Greek+Food" alt="Traditional Greek Food" class="w-full md:w-auto rounded-xl shadow-lg">
+                </div>
+            </div>
+        </section>
+
+        <!-- Islands Section -->
+        <section id="islands" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="The Greek Islands" data-gr-text="Τα Ελληνικά Νησιά">
+                The Greek Islands
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-8 text-gray-300" data-en-text="Greece is home to thousands of islands, each with its own unique character and charm. From the volcanic landscapes of the Cyclades to the lush greenery of the Ionian Islands, there's an island for every traveler." data-gr-text="Η Ελλάδα είναι το σπίτι χιλιάδων νησιών, το καθένα με τον δικό του μοναδικό χαρακτήρα και γοητεία. Από τα ηφαιστειογενή τοπία των Κυκλάδων μέχρι την πλούσια βλάστηση των Ιονίων Νήσων, υπάρχει ένα νησί για κάθε ταξιδιώτη.">
+                    Greece is home to thousands of islands, each with its own unique character and charm. From the volcanic landscapes of the Cyclades to the lush greenery of the Ionian Islands, there's an island for every traveler.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <!-- Santorini Card -->
+                    <div class="card rounded-3xl shadow-xl overflow-hidden p-0">
+                        <div class="image-container overflow-hidden">
+                            <img src="https://placehold.co/600x400/3b82f6/ffffff?text=Santorini" alt="Santorini" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-en-text="Santorini" data-gr-text="Σαντορίνη">Santorini</h3>
+                            <p class="text-gray-400" data-en-text="The iconic island known for its stunning caldera, whitewashed villages, and breathtaking sunsets." data-gr-text="Το εμβληματικό νησί που είναι γνωστό για την εκπληκτική καλντέρα του, τα κατάλευκα χωριά και τα μαγευτικά ηλιοβασιλέματα.">
+                                The iconic island known for its stunning caldera, whitewashed villages, and breathtaking sunsets.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Mykonos Card -->
+                    <div class="card rounded-3xl shadow-xl overflow-hidden p-0">
+                        <div class="image-container overflow-hidden">
+                            <img src="https://placehold.co/600x400/f59e0b/ffffff?text=Mykonos" alt="Mykonos" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-en-text="Mykonos" data-gr-text="Μύκονος">Mykonos</h3>
+                            <p class="text-gray-400" data-en-text="A vibrant and cosmopolitan island, famous for its lively nightlife, windmills, and beautiful beaches." data-gr-text="Ένα ζωντανό και κοσμοπολίτικο νησί, γνωστό για την έντονη νυχτερινή ζωή, τους ανεμόμυλους και τις όμορφες παραλίες του.">
+                                A vibrant and cosmopolitan island, famous for its lively nightlife, windmills, and beautiful beaches.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Crete Card -->
+                    <div class="card rounded-3xl shadow-xl overflow-hidden p-0">
+                        <div class="image-container overflow-hidden">
+                            <img src="https://placehold.co/600x400/94a3b8/ffffff?text=Crete" alt="Crete" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-en-text="Crete" data-gr-text="Κρήτη">Crete</h3>
+                            <p class="text-gray-400" data-en-text="Greece's largest island, offering a diverse landscape from pristine beaches to ancient ruins and mountains." data-gr-text="Το μεγαλύτερο νησί της Ελλάδας, που προσφέρει ένα ποικίλο τοπίο από παρθένες παραλίες μέχρι αρχαία ερείπια και βουνά.">
+                                Greece's largest island, offering a diverse landscape from pristine beaches to ancient ruins and mountains.
+                            </p>
+                        </div>
+                    </div>
+                    <!-- Corfu Card -->
+                    <div class="card rounded-3xl shadow-xl overflow-hidden p-0">
+                        <div class="image-container overflow-hidden">
+                            <img src="https://placehold.co/600x400/ef4444/ffffff?text=Corfu" alt="Corfu" class="w-full h-48 object-cover">
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-en-text="Corfu" data-gr-text="Κέρκυρα">Corfu</h3>
+                            <p class="text-gray-400" data-en-text="A lush, green island in the Ionian Sea with Venetian architecture and stunning coastlines." data-gr-text="Ένα καταπράσινο νησί στο Ιόνιο Πέλαγος με βενετσιάνικη αρχιτεκτονική και εκπληκτικές ακτές.">
+                                A lush, green island in the Ionian Sea with Venetian architecture and stunning coastlines.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Culture Section -->
+        <section id="culture" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="Vibrant Greek Culture" data-gr-text="Ζωντανός Ελληνικός Πολιτισμός">
+                Vibrant Greek Culture
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Greek culture is a living tapestry of ancient traditions and modern influences. The values of family, hospitality (*filoxenia*), and community are deeply ingrained in daily life. From the lively folk dances (*Sirtaki*, *Zeybekiko*) at local festivals to the solemn processions during Orthodox Easter, cultural events are a central part of Greek identity." data-gr-text="Ο ελληνικός πολιτισμός είναι ένας ζωντανός καμβάς αρχαίων παραδόσεων και σύγχρονων επιρροών. Οι αξίες της οικογένειας, της φιλοξενίας (*φιλοξενία*) και της κοινότητας είναι βαθιά ζυμωμένες στην καθημερινή ζωή. Από τους ζωντανούς λαϊκούς χορούς (*Συρτάκι*, *Ζεϊμπέκικο*) στα τοπικά φεστιβάλ μέχρι τις επίσημες λιτανείες κατά τη διάρκεια του Ορθόδοξου Πάσχα, οι πολιτιστικές εκδηλώσεις αποτελούν κεντρικό μέρος της ελληνικής ταυτότητας.">
+                    Greek culture is a living tapestry of ancient traditions and modern influences. The values of family, hospitality (*filoxenia*), and community are deeply ingrained in daily life. From the lively folk dances (*Sirtaki*, *Zeybekiko*) at local festivals to the solemn processions during Orthodox Easter, cultural events are a central part of Greek identity.
+                </p>
+                <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 mt-8">
+                    <div class="md:w-1/2">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Music and Dance" data-gr-text="Μουσική και Χορός">Music and Dance</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="Music is the heartbeat of Greek social life. Traditional folk instruments like the *bouzouki* create a distinctive sound that is both melancholic and celebratory. Different regions have their own unique dance styles and costumes, often passed down through generations. These dances are not just performances; they are a way to express joy, tell stories, and connect with one's heritage." data-gr-text="Η μουσική είναι η καρδιά της ελληνικής κοινωνικής ζωής. Παραδοσιακά λαϊκά όργανα όπως το *μπουζούκι* δημιουργούν έναν ξεχωριστό ήχο που είναι ταυτόχρονα μελαγχολικός και εορταστικός. Διαφορετικές περιοχές έχουν τα δικά τους μοναδικά στυλ χορού και κοστούμια, που συχνά μεταδίδονται από γενιά σε γενιά. Αυτοί οι χοροί δεν είναι απλώς παραστάσεις. είναι ένας τρόπος να εκφράσουν τη χαρά, να πουν ιστορίες και να συνδεθούν με την κληρονομιά τους.">
+                            Music is the heartbeat of Greek social life. Traditional folk instruments like the *bouzouki* create a distinctive sound that is both melancholic and celebratory. Different regions have their own unique dance styles and costumes, often passed down through generations. These dances are not just performances; they are a way to express joy, tell stories, and connect with one's heritage.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Festivals and Celebrations" data-gr-text="Φεστιβάλ και Γιορτές">Festivals and Celebrations</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="Greek holidays are a spectacle of light, sound, and flavor. Orthodox Easter is the most important holiday, marked by elaborate church services, fireworks, and the traditional *magiritsa* soup. Carnival season, known as *Apokries*, is a time of feasting, parades, and masquerade balls. Throughout the year, local villages host festivals (*panigyria*) celebrating their patron saints, complete with food, music, and dancing that lasts until dawn." data-gr-text="Οι ελληνικές γιορτές είναι ένα θέαμα από φως, ήχο και γεύση. Το Ορθόδοξο Πάσχα είναι η πιο σημαντική γιορτή, που χαρακτηρίζεται από περίτεχνες εκκλησιαστικές λειτουργίες, πυροτεχνήματα και την παραδοσιακή σούπα *μαγειρίτσα*. Η εποχή της Αποκριάς είναι μια εποχή γλεντιού, παρελάσεων και μεταμφιέσεων. Καθ' όλη τη διάρκεια του έτους, τα τοπικά χωριά φιλοξενούν φεστιβάλ (*πανηγύρια*) που γιορτάζουν τους πολιούχους αγίους τους, με φαγητό, μουσική και χορό που διαρκεί μέχρι την αυγή.">
+                            Greek holidays are a spectacle of light, sound, and flavor. Orthodox Easter is the most important holiday, marked by elaborate church services, fireworks, and the traditional *magiritsa* soup. Carnival season, known as *Apokries*, is a time of feasting, parades, and masquerade balls. Throughout the year, local villages host festivals (*panigyria*) celebrating their patron saints, complete with food, music, and dancing that lasts until dawn.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mythology Section -->
+        <section id="mythology" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="The Realm of Greek Gods" data-gr-text="Το Βασίλειο των Ελληνικών Θεών">
+                The Realm of Greek Gods
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Greek mythology is a collection of stories about gods, goddesses, heroes, and mythical creatures that once governed the ancient world. At the heart of it all is the Olympian pantheon, led by the mighty Zeus. These stories were not just entertainment; they served as explanations for natural phenomena and as moral guides for ancient Greeks." data-gr-text="Η ελληνική μυθολογία είναι μια συλλογή ιστοριών για θεούς, θεές, ήρωες και μυθικά πλάσματα που κάποτε κυβερνούσαν τον αρχαίο κόσμο. Στην καρδιά όλων βρίσκεται το Ολυμπιακό πάνθεον, με επικεφαλής τον παντοδύναμο Δία. Αυτές οι ιστορίες δεν ήταν απλώς διασκέδαση. χρησίμευαν ως εξηγήσεις για φυσικά φαινόμενα και ως ηθικοί οδηγοί για τους αρχαίους Έλληνες.">
+                    Greek mythology is a collection of stories about gods, goddesses, heroes, and mythical creatures that once governed the ancient world. At the heart of it all is the Olympian pantheon, led by the mighty Zeus. These stories were not just entertainment; they served as explanations for natural phenomena and as moral guides for ancient Greeks.
+                </p>
+                <div class="flex flex-col md:flex-row space-y-6 md:space-y-0 md:space-x-8 mt-8">
+                    <div class="md:w-1/2">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="The Olympians and Heroes" data-gr-text="Οι Ολύμπιοι και οι Ήρωες">The Olympians and Heroes</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="The twelve Olympians resided on Mount Olympus, overseeing the mortal world. Zeus, the king of the gods, ruled the sky and thunder; Hera was the goddess of marriage; Poseidon commanded the seas; and Hades governed the underworld. Heroes like Heracles, the strongest man on Earth, and Perseus, who defeated the Gorgon Medusa, often had to navigate the complex relationships and divine interventions of these powerful deities." data-gr-text="Οι δώδεκα Ολύμπιοι κατοικούσαν στον Όλυμπο, επιβλέποντας τον θνητό κόσμο. Ο Δίας, ο βασιλιάς των θεών, κυβερνούσε τον ουρανό και τον κεραυνό. Η Ήρα ήταν η θεά του γάμου. Ο Ποσειδώνας διοικούσε τις θάλασσες. και ο Άδης κυβερνούσε τον κάτω κόσμο. Ήρωες όπως ο Ηρακλής, ο πιο δυνατός άνθρωπος στη Γη, και ο Περσέας, που νίκησε τη Γοργόνα Μέδουσα, έπρεπε συχνά να διαχειριστούν τις πολύπλοκες σχέσεις και τις θεϊκές παρεμβάσεις αυτών των ισχυρών θεοτήτων.">
+                            The twelve Olympians resided on Mount Olympus, overseeing the mortal world. Zeus, the king of the gods, ruled the sky and thunder; Hera was the goddess of marriage; Poseidon commanded the seas; and Hades governed the underworld. Heroes like Heracles, the strongest man on Earth, and Perseus, who defeated the Gorgon Medusa, often had to navigate the complex relationships and divine interventions of these powerful deities.
+                        </p>
+                    </div>
+                    <div class="md:w-1/2">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Key Myths and Legends" data-gr-text="Βασικοί Μύθοι και Θρύλοι">Key Myths and Legends</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="Some of the most enduring myths include the tale of the Trojan War, recounted in Homer's epic *The Iliad*, and Odysseus's long journey home in *The Odyssey*. The story of Icarus and Daedalus warns against hubris, while the tragic fate of Oedipus is a masterclass in irony. These timeless stories have inspired countless works of art, literature, and film throughout history." data-gr-text="Μερικοί από τους πιο διαρκείς μύθους περιλαμβάνουν την ιστορία του Τρωικού Πολέμου, που αφηγείται στο έπος του Ομήρου *Η Ιλιάδα*, και το μακρύ ταξίδι του Οδυσσέα στην πατρίδα του στην *Οδύσσεια*. Η ιστορία του Ίκαρου και του Δαίδαλου προειδοποιεί για την ύβρη, ενώ η τραγική μοίρα του Οιδίποδα είναι ένα μάθημα ειρωνείας. Αυτές οι διαχρονικές ιστορίες έχουν εμπνεύσει αμέτρητα έργα τέχνης, λογοτεχνίας και κινηματογράφου σε όλη την ιστορία.">
+                            Some of the most enduring myths include the tale of the Trojan War, recounted in Homer's epic *The Iliad*, and Odysseus's long journey home in *The Odyssey*. The story of Icarus and Daedalus warns against hubris, while the tragic fate of Oedipus is a masterclass in irony. These timeless stories have inspired countless works of art, literature, and film throughout history.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modern Greece Section -->
+        <section id="modern-greece" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="Modern Greece: A Vibrant Nation" data-gr-text="Σύγχρονη Ελλάδα: Ένα Ζωντανό Έθνος">
+                Modern Greece: A Vibrant Nation
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Today, Greece is a modern European nation with a dynamic society and a burgeoning economy. Athens, the capital, is a bustling metropolis where ancient monuments stand side-by-side with contemporary art galleries and vibrant nightlife. Thessaloniki, the country's second-largest city, is known for its Byzantine history and lively student population." data-gr-text="Σήμερα, η Ελλάδα είναι ένα σύγχρονο ευρωπαϊκό έθνος με μια δυναμική κοινωνία και μια αναπτυσσόμενη οικονομία. Η Αθήνα, η πρωτεύουσα, είναι μια πολυσύχναστη μητρόπολη όπου αρχαία μνημεία στέκονται δίπλα σε σύγχρονες γκαλερί τέχνης και έντονη νυχτερινή ζωή. Η Θεσσαλονίκη, η δεύτερη μεγαλύτερη πόλη της χώρας, είναι γνωστή για τη βυζαντινή της ιστορία και τον ζωντανό φοιτητικό της πληθυσμό.">
+                    Today, Greece is a modern European nation with a dynamic society and a burgeoning economy. Athens, the capital, is a bustling metropolis where ancient monuments stand side-by-side with contemporary art galleries and vibrant nightlife. Thessaloniki, the country's second-largest city, is known for its Byzantine history and lively student population.
+                </p>
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Despite its rich historical legacy, modern Greece faces contemporary challenges and opportunities. The country's economy is increasingly focused on tourism, shipping, and technology, while its people remain deeply connected to their traditions and heritage. The warmth and hospitality of the Greek people, or *filoxenia*, is a defining characteristic of the nation, and it's something every visitor will experience." data-gr-text="Παρά την πλούσια ιστορική της κληρονομιά, η σύγχρονη Ελλάδα αντιμετωπίζει σύγχρονες προκλήσεις και ευκαιρίες. Η οικονομία της χώρας επικεντρώνεται όλο και περισσότερο στον τουρισμό, τη ναυτιλία και την τεχνολογία, ενώ οι άνθρωποί της παραμένουν βαθιά συνδεδεμένοι με τις παραδόσεις και την κληρονομιά τους. Η ζεστασιά και η φιλοξενία του ελληνικού λαού, ή *φιλοξενία*, είναι ένα καθοριστικό χαρακτηριστικό του έθνους, και είναι κάτι που κάθε επισκέπτης θα βιώσει.">
+                    Despite its rich historical legacy, modern Greece faces contemporary challenges and opportunities. The country's economy is increasingly focused on tourism, shipping, and technology, while its people remain deeply connected to their traditions and heritage. The warmth and hospitality of the Greek people, or *filoxenia*, is a defining characteristic of the nation, and it's something every visitor will experience.
+                </p>
+            </div>
+        </section>
+
+        <!-- Activities Section -->
+        <section id="activities" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="Activities & Adventures" data-gr-text="Δραστηριότητες & Περιπέτειες">
+                Activities & Adventures
+            </h2>
+            <div class="card rounded-3xl shadow-2xl p-6 sm:p-8 md:p-12">
+                <p class="text-base md:text-lg leading-relaxed mb-4 text-gray-300" data-en-text="Whether you seek relaxation or adventure, Greece offers a wide range of activities. The country's diverse landscape and ancient history provide endless opportunities for exploration." data-gr-text="Είτε αναζητάτε χαλάρωση είτε περιπέτεια, η Ελλάδα προσφέρει μια μεγάλη ποικιλία δραστηριοτήτων. Το ποικίλο τοπίο και η αρχαία ιστορία της χώρας παρέχουν ατελείωτες ευκαιρίες για εξερεύνηση.">
+                    Whether you seek relaxation or adventure, Greece offers a wide range of activities. The country's diverse landscape and ancient history provide endless opportunities for exploration.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-8">
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Sailing and Island Hopping" data-gr-text="Ιστιοπλοΐα και Νησιωτική Περιπλάνηση">Sailing and Island Hopping</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="With thousands of islands to discover, sailing is one of the most popular ways to experience Greece. Charter a yacht or take a ferry to hop between islands, discovering secluded coves, vibrant port towns, and pristine beaches. The Cyclades, Dodecanese, and Ionian island groups are particularly popular for their unique character and stunning scenery." data-gr-text="Με χιλιάδες νησιά για εξερεύνηση, η ιστιοπλοΐα είναι ένας από τους πιο δημοφιλείς τρόπους για να ζήσετε την εμπειρία της Ελλάδας. Ναυλώστε ένα γιοτ ή πάρτε ένα πλοίο για να περιπλανηθείτε μεταξύ των νησιών, ανακαλύπτοντας απομονωμένους κόλπους, ζωντανές λιμενικές πόλεις και παρθένες παραλίες. Οι Κυκλάδες, τα Δωδεκάνησα και τα Ιόνια νησιά είναι ιδιαίτερα δημοφιλή για τον μοναδικό τους χαρακτήρα και το εκπληκτικό τους τοπίο.">
+                            With thousands of islands to discover, sailing is one of the most popular ways to experience Greece. Charter a yacht or take a ferry to hop between islands, discovering secluded coves, vibrant port towns, and pristine beaches. The Cyclades, Dodecanese, and Ionian island groups are particularly popular for their unique character and stunning scenery.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Hiking and Nature Trails" data-gr-text="Πεζοπορία και Μονοπάτια Φύσης">Hiking and Nature Trails</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="From the dramatic Samaria Gorge in Crete to the peaks of Mount Olympus, Greece is a hiker's paradise. Explore ancient trails that connect remote villages, wander through olive groves and vineyards, and discover waterfalls and lush forests. The natural beauty of Greece is best experienced on foot." data-gr-text="Από το δραματικό Φαράγγι της Σαμαριάς στην Κρήτη μέχρι τις κορυφές του Ολύμπου, η Ελλάδα είναι ένας παράδεισος για τους πεζοπόρους. Εξερευνήστε αρχαία μονοπάτια που συνδέουν απομακρυσμένα χωριά, περιπλανηθείτε σε ελαιώνες και αμπελώνες και ανακαλύψτε καταρράκτες και πλούσια δάση. Η φυσική ομορφιά της Ελλάδας βιώνεται καλύτερα με τα πόδια.">
+                            From the dramatic Samaria Gorge in Crete to the peaks of Mount Olympus, Greece is a hiker's paradise. Explore ancient trails that connect remote villages, wander through olive groves and vineyards, and discover waterfalls and lush forests. The natural beauty of Greece is best experienced on foot.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Historical Tours" data-gr-text="Ιστορικές Περιηγήσεις">Historical Tours</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="Walk in the footsteps of philosophers and emperors. Guided tours of the Acropolis, the Palace of Knossos, and the ancient city of Delphi offer a deep dive into Greece's storied past. Local guides can provide context and fascinating stories that bring the ruins to life, helping you appreciate the true legacy of these historical sites." data-gr-text="Περπατήστε στα βήματα φιλοσόφων και αυτοκρατόρων. Οι οργανωμένες περιηγήσεις στην Ακρόπολη, το Ανάκτορο της Κνωσού και την αρχαία πόλη των Δελφών προσφέρουν μια βαθιά κατάδυση στο ιστορικό παρελθόν της Ελλάδας. Οι τοπικοί ξεναγοί μπορούν να παρέχουν πλαίσιο και συναρπαστικές ιστορίες που ζωντανεύουν τα ερείπια, βοηθώντας σας να εκτιμήσετε την πραγματική κληρονομιά αυτών των ιστορικών τοποθεσιών.">
+                            Walk in the footsteps of philosophers and emperors. Guided tours of the Acropolis, the Palace of Knossos, and the ancient city of Delphi offer a deep dive into Greece's storied past. Local guides can provide context and fascinating stories that bring the ruins to life, helping you appreciate the true legacy of these historical sites.
+                        </p>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Culinary Experiences" data-gr-text="Γαστρονομικές Εμπειρίες">Culinary Experiences</h3>
+                        <p class="text-base mb-4 text-gray-400" data-en-text="Participate in a cooking class to learn the secrets of Greek cuisine, from making your own *tzatziki* to baking fresh *spanakopita*. Tour local vineyards in regions like Nemea or Santorini to taste indigenous wines, or visit an olive grove to sample different varieties of Greece's &quot;liquid gold.&quot;" data-gr-text="Συμμετέχετε σε ένα μάθημα μαγειρικής για να μάθετε τα μυστικά της ελληνικής κουζίνας, από την παρασκευή του δικού σας *τζατζίκι* μέχρι το ψήσιμο φρέσκιας *σπανακόπιτας*. Περιηγηθείτε σε τοπικούς αμπελώνες σε περιοχές όπως η Νεμέα ή η Σαντορίνη για να δοκιμάσετε αυτόχθονα κρασιά, ή επισκεφθείτε έναν ελαιώνα για να δοκιμάσετε διαφορετικές ποικιλίες του &quot;υγρού χρυσού&quot; της Ελλάδας.">
+                            Participate in a cooking class to learn the secrets of Greek cuisine, from making your own *tzatziki* to baking fresh *spanakopita*. Tour local vineyards in regions like Nemea or Santorini to taste indigenous wines, or visit an olive grove to sample different varieties of Greece's "liquid gold."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Landmarks Section -->
+        <section id="landmarks" class="mb-16 md:mb-24">
+            <h2 class="text-3xl sm:text-4xl md:text-5xl font-bold text-center mb-8 section-title" data-en-text="Iconic Landmarks" data-gr-text="Εμβληματικά Αξιοθέατα">
+                Iconic Landmarks
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Acropolis Card -->
+                <div class="card rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="image-container overflow-hidden">
+                        <img src="https://placehold.co/800x600/311b92/ffffff?text=The+Acropolis" alt="The Acropolis" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="The Acropolis" data-gr-text="Η Ακρόπολη">The Acropolis</h3>
+                        <p class="text-gray-400" data-en-text="A UNESCO World Heritage site and the most famous landmark in Greece, home to the Parthenon and other architectural masterpieces." data-gr-text="Ένας χώρος Παγκόσμιας Κληρονομιάς της UNESCO και το πιο διάσημο αξιοθέατο στην Ελλάδα, σπίτι του Παρθενώνα και άλλων αρχιτεκτονικών αριστουργημάτων.">
+                            A UNESCO World Heritage site and the most famous landmark in Greece, home to the Parthenon and other architectural masterpieces.
+                        </p>
+                    </div>
+                </div>
+                <!-- Santorini Card -->
+                <div class="card rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="image-container overflow-hidden">
+                        <img src="https://placehold.co/800x600/f59e0b/ffffff?text=Santorini" alt="Santorini" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Santorini" data-gr-text="Σαντορίνη">Santorini</h3>
+                        <p class="text-gray-400" data-en-text="The iconic island known for its stunning caldera, whitewashed villages, and breathtaking sunsets over the Aegean Sea." data-gr-text="Το εμβληματικό νησί που είναι γνωστό για την εκπληκτική καλντέρα του, τα κατάλευκα χωριά και τα μαγευτικά ηλιοβασιλέματα πάνω από το Αιγαίο Πέλαγος.">
+                            The iconic island known for its stunning caldera, whitewashed villages, and breathtaking sunsets over the Aegean Sea.
+                        </p>
+                    </div>
+                </div>
+                <!-- Meteora Card -->
+                <div class="card rounded-3xl shadow-2xl overflow-hidden">
+                    <div class="image-container overflow-hidden">
+                        <img src="https://placehold.co/800x600/1e40af/ffffff?text=Meteora" alt="Meteora" class="w-full h-48 object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold mb-2" data-en-text="Meteora" data-gr-text="Μετέωρα">Meteora</h3>
+                        <p class="text-gray-400" data-en-text="A striking geological formation featuring Orthodox monasteries perched atop towering rock pillars, creating a surreal landscape." data-gr-text="Ένας εντυπωσιακός γεωλογικός σχηματισμός με ορθόδοξα μοναστήρια σκαρφαλωμένα πάνω σε πανύψηλους βραχώδεις πυλώνες, δημιουργώντας ένα σουρεαλιστικό τοπίο.">
+                            A striking geological formation featuring Orthodox monasteries perched atop towering rock pillars, creating a surreal landscape.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-gray-100 text-center py-8 rounded-t-3xl shadow-inner">
+        <div class="container mx-auto">
+            <p data-en-text="&copy; 2024. All Rights Reserved." data-gr-text="&copy; 2024. Με την επιφύλαξη παντός δικαιώματος.">
+                &copy; 2024. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+<script>
+    // Language functionality
+    const elementsToTranslate = document.querySelectorAll('[data-en-text]');
+    const enBtn = document.getElementById('en-btn');
+    const grBtn = document.getElementById('gr-btn');
+    const titleElement = document.querySelector('title');
+
+    const translations = {};
+    elementsToTranslate.forEach(el => {
+        const id = el.dataset.enText.substring(0, 15) + '...'; // Simple unique key
+        translations[id] = {
+            en: el.dataset.enText,
+            gr: el.dataset.grText
+        };
+    });
+
+    const setLanguage = (lang) => {
+        // Update all elements with the new language text
+        elementsToTranslate.forEach(el => {
+            const key = el.dataset.enText.substring(0, 15) + '...';
+            if (translations[key]) {
+                el.textContent = translations[key][lang];
+            }
+        });
+        
+        // Handle the title element separately since its content is in the data attributes
+        if (titleElement) {
+            const titleEnText = titleElement.dataset.enText;
+            const titleGrText = titleElement.dataset.grText;
+            if (lang === 'en' && titleEnText) {
+                titleElement.textContent = titleEnText;
+            } else if (lang === 'gr' && titleGrText) {
+                titleElement.textContent = titleGrText;
+            }
+        }
+
+        // Update button active state
+        if (lang === 'en') {
+            enBtn.classList.add('active');
+            grBtn.classList.remove('active');
+        } else {
+            grBtn.classList.add('active');
+            enBtn.classList.remove('active');
+        }
+
+        // Store language preference in local storage
+        localStorage.setItem('lang', lang);
+    };
+
+    // Set initial language from local storage or default to English
+    const initialLang = localStorage.getItem('lang') || 'en';
+    setLanguage(initialLang);
+
+    // Event listeners for language buttons
+    enBtn.addEventListener('click', () => setLanguage('en'));
+    grBtn.addEventListener('click', () => setLanguage('gr'));
+    
+    // Existing mouse-over animations
+    document.addEventListener('DOMContentLoaded', () => {
+        const containers = document.querySelectorAll('.image-container');
+        const h3Elements = document.querySelectorAll('.card h3');
+
+        containers.forEach(container => {
+            const img = container.querySelector('img');
+            
+            container.addEventListener('mouseenter', () => {
+                img.style.transition = 'transform 0.2s ease-out';
+                img.style.transform = 'scale(1.15) rotate(2deg)';
+            });
+
+            container.addEventListener('mousemove', (e) => {
+                const rect = container.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                img.style.transform = `translate(${x / 15}px, ${y / 15}px) scale(1.15) rotate(2deg)`;
+            });
+
+            container.addEventListener('mouseleave', () => {
+                img.style.transition = 'transform 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                img.style.transform = 'scale(1)';
+            });
+        });
+
+        h3Elements.forEach(h3 => {
+            h3.addEventListener('mouseenter', () => {
+                h3.style.transition = 'transform 0.2s ease-out';
+            });
+
+            h3.addEventListener('mousemove', (e) => {
+                const rect = h3.getBoundingClientRect();
+                const x = e.clientX - rect.left - rect.width / 2;
+                const y = e.clientY - rect.top - rect.height / 2;
+                h3.style.transform = `translate(${x / 10}px, ${y / 10}px)`;
+            });
+
+            h3.addEventListener('mouseleave', () => {
+                h3.style.transition = 'transform 0.5s ease-in-out';
+                h3.style.transform = 'translate(0, 0)';
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
